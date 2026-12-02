@@ -1,0 +1,51 @@
+run,family,variant,simulated_pnl_eur,delta_vs_e5_eur,paired_t,positive_folds_of_5,final_fold_delta_eur
+1,Four-technology physical model,E6 4tech phys a1000 b30box,11584495,-1617901,-0.96,3,131471
+2,Four-technology physical model,E6 blend .35 a1000 b30box,14365409,1163013,1.99,4,394207
+3,Four-technology physical model,E6 4tech ridge2 a1000,11077177,-2125218,-1.23,3,34057
+4,Four-technology physical model,E6 blend .35 ridge2,14219285,1016889,1.60,4,325423
+5,Structural model blend,e5_oliver_causalw,14894764,1692368,2.26,4,331580
+6,Structural model blend,e5_0.8_oliver_0.2,14418769,1216373,3.85,5,217132
+7,Structural model blend,e5_0.7_oliver_0.3,14837987,1635592,3.40,4,290791
+8,Cross-provider forecast gaps,m2_e5_refit,13202396,0,0.00,0,0
+9,Cross-provider forecast gaps,m2_e5+contr_v1,12112381,-1090015,-1.55,1,-130871
+10,Cross-provider forecast gaps,m2_e5+contr_v1_bucket,12001782,-1200614,-1.67,0,-138658
+11,Cross-provider forecast gaps,m2_e5+contr_all_v,11583915,-1618481,-1.97,1,-11669
+12,Structural model blend,e5_.75_oliver_.25,14645816,1443420,3.63,5,256266
+13,Structural model blend,e5_.75_oliver_.25_causalscale,14731324,1528929,3.81,5,305664
+14,Cross-provider forecast gaps,m2_gap3_bucketed_v1,13164210,-38186,-0.19,2,61334
+15,Cross-provider forecast gaps,m2_gap3_global_v1,13217315,14919,0.08,2,73156
+16,Cross-provider forecast gaps,m2_night0-7_dmcontr_v1,13468708,266312,1.23,4,188238
+17,Cross-provider forecast gaps,m2_night0-7_lvcontr_v1,13165563,-36833,-0.16,2,-98250
+18,Cross-provider forecast gaps,m2_night_load_only,13510932,308536,1.84,4,153708
+19,Cross-provider forecast gaps,m2_night_solar_only,13130836,-71560,-1.27,3,13626
+20,Cross-provider forecast gaps,m2_loadDM_v1_h0-5,13464260,261864,1.68,4,151382
+21,Cross-provider forecast gaps,m2_loadDM_v1_h0-11,13661292,458896,1.89,4,202541
+22,Cross-provider forecast gaps,m2_loadDM_v1_hall,13704159,501763,2.24,4,233530
+23,Cross-provider forecast gaps,m2_loadDM_v1_h22-7,13342373,139977,0.97,3,113869
+24,Cross-provider forecast gaps,m2_loadDM_v9_h0-7,13519840,317444,1.92,4,153372
+25,Cross-provider forecast gaps,m2_loadDM_v1v9_h0-7,13512527,310131,1.77,4,153207
+26,Cross-provider forecast gaps,m2_lgap_dm_v1_all,13657787,455391,2.89,5,128835
+27,Cross-provider forecast gaps,m2_lgap_dm_v1_4buckets,13569121,366725,2.13,5,103584
+28,Cross-provider forecast gaps,m2_lgap_dm_3vint,13761152,558756,3.04,5,152316
+29,Cross-provider forecast gaps,m2_loadDM+windDM_v1_all,13774473,572077,1.73,5,256684
+30,Cross-provider forecast gaps,m2_lgap3v+solar_f4-f3_dm,13857434,655038,2.26,5,141240
+31,Cross-provider forecast gaps,m2_lgap3v+wind_dm_ign,13889161,686765,3.31,5,222773
+32,Cross-provider forecast gaps,m2_lgap_nodm_v1,13137164,-65232,-0.57,2,-26341
+33,Cross-provider forecast gaps,m2_lgap_f23_vs_f1_and_f4_sep,13374154,171758,1.99,5,41303
+34,Cross-provider forecast gaps,m2_L3v+W3v_dm,13889709,687313,3.13,5,233922
+35,Cross-provider forecast gaps,m2_L3v+W3v+S1_dm,13977037,774641,2.45,5,224940
+36,Cross-provider forecast gaps,m2_L3v+wign_dm_E5wts,13930091,727695,2.82,5,229928
+37,Cross-provider forecast gaps,m2_L3v+W3v_dm_alpha300,13579258,376862,1.53,3,231672
+38,Cross-provider forecast gaps,m2_L3v+W3v_dm_alpha3000,13916536,714140,2.18,5,129690
+39,Wind and solar splines,m3_resid_spline_wind_solarcf_s075,14703542,1501147,3.27,5,605283
+40,Cross-provider forecast gaps,m2_L3v+wign_dm+extra_dm4,13771661,569265,1.84,5,209910
+41,Cross-provider forecast gaps,m2_BEST_L3v+wign_dm,13930091,727695,2.82,5,229928
+42,Wind and solar splines,m3_joint_e5_plus_wind_solar_spline,14790439,1588043,2.11,5,476743
+43,Four-technology physical model,E6s struct standalone box30dp,12960371,-242025,-0.17,2,-894566
+44,Four-technology physical model,E6s blend w0.35 box30dp b3c.5mo.5,14533232,1330836,2.36,5,8369
+45,Four-technology physical model,E6s blend w0.5 box30dp b3c.5mo.5,14566091,1363695,1.73,4,-115291
+46,Combined models,lead_m2_plus_m3resid,15405068,2202672,4.08,5,818705
+47,Combined models,lead_avg_m2_m3,14617925,1415529,5.06,5,510741
+48,Four-technology physical model,E6s FINAL blend .35 (best_candidate.py),14533232,1330836,2.36,5,8369
+49,Combined models,lead_E7_m2feats+m3resid,15417375,2214979,4.11,5,821377
+50,Combined models,lead_0.65E7+0.35E6s,16258268,3055873,4.53,5,641607
