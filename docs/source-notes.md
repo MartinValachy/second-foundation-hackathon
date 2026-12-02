@@ -12,8 +12,9 @@ The project has two kinds of evidence. The [public standings extract](../results
 ## T2 — Team standings
 
 - [Organiser’s event page](https://quant.hackathon.hiring.second-foundation.eu/) gives the event date and location. The [official standings dashboard](https://hackathon.ana.secfo.dev/) used the [public data feed](https://hackathon.ana.secfo.dev/screen/data). The original local watcher export has SHA-256 `ce6e197f2d8ea6e33887adc60b323567dd2a463126b1628ade30b8300bc0614a`. The public CSV preserves only the observation time, displayed round and Pastikari’s rank and P&L, with the ranked-field count.
+- `68cb20f`, `game/research/market_anomalies_c9/REPORT.md`, section on the leaderboard, transcribes sixth place and approximately €492k and €470k at the 11 April and 29 April 2025 simulated checkpoints. The public watcher’s round 132 and 157 observations have settlement cutoffs of 11 May and 5 June 2025 respectively.
 - `bf87cfa`, `research/jakub/tournament/RESULTS.md`, opening standings paragraph, records ninth place and €2.652m at simulated 14 May 2028. The tournament probabilities later in that report are model output.
-- Martin Valachy confirmed the team’s final finish as **7th of 21** on 2 December 2026. The finished dashboard response inspected that day showed round 1411 complete, results published and an empty standings list. The feed capture and the internal note substantiate in-event standings.
+- On 2 December 2026, Martin Valachy reported that Pastikari **held first place for a stretch during the first third** and finished **7th of 21**. The first-place interval has no independently verified start or end in the reviewed archive. The finished dashboard response inspected that day showed round 1411 complete, results published and an empty standings list.
 
 ## T3 — Teammate strategy evaluations
 

@@ -6,7 +6,9 @@ We built a trading bot for a simulated electricity market. Each round represente
 
 **My contribution.** I developed the E2–E8 spread-model research track, including forecast-revision, provider-bias and nonlinear wind and solar features. I designed the 180 MW E8 ladder that went live and evaluated it by re-clearing archived auctions. [Martin Valachy’s strategies and performance](docs/martin-strategies.md)
 
-**Team result.** Pastikari finished 7th of 21 in the Day-Ahead Game. The standings page includes the team confirmation, 26 archived public observations and the late-event team report. [Team standings and strategy performance](docs/team-results.md)
+**Team result.** Pastikari held first place for a stretch during the first third and finished 7th of 21 in the Day-Ahead Game, according to the team account. [Team standings and strategy performance](docs/team-results.md)
+
+![Competition overview with the team-reported first-place stretch and seventh-place finish, plus five archived standings checkpoints](results/competition-standings-overview.png)
 
 ## How the book evolved
 
