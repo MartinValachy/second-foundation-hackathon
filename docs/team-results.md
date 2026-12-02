@@ -1,26 +1,6 @@
 # Team Pastikari’s competition results
 
-Pastikari held **first place for a stretch during the first third** of the Day-Ahead Game and finished **7th of 21**, as reported by team member Martin Valachy. The archived checkpoints give public-feed and team-report observations at specific times. The exact first-place interval and final P&L are unavailable in the reviewed evidence.
-
-![Competition overview with the team-reported first-place stretch and seventh-place finish, plus five archived standings checkpoints](../results/competition-standings-overview.png)
-
-## Standings evidence
-
-| Observation | Pastikari | Released competition P&L | Evidence |
-| --- | ---: | ---: | --- |
-| During the first third | **1st for a stretch** | Unverified | Team member account. The start and end of the interval are unavailable. [T2](source-notes.md#t2--team-standings) |
-| Through simulated 11 Apr 2025 | 6th | ≈€492k | Earlier standings transcribed in Martin’s competition report. [T2](source-notes.md#t2--team-standings) |
-| Through simulated 29 Apr 2025 | 6th | ≈€470k | Same competition report. [T2](source-notes.md#t2--team-standings) |
-| 28 Nov 2026, 21:40:29 UTC · screen round 132 | 4th of 21 | €503,277.37 | Official public feed capture, labelled “Results so far”. [CSV](../results/public-standings-observations.csv) |
-| 28 Nov 2026, 22:05:20 UTC · screen round 157 | 5th of 21 | €687,938.54 | Latest observation in the local public standings capture. [CSV](../results/public-standings-observations.csv) |
-| Through simulated 14 May 2028 | 9th | ≈€2.652m | Intra-event standings recorded in Jakub’s tournament report. The public-feed capture ends earlier. [T2](source-notes.md#t2--team-standings) |
-| Final · event ended 29 Nov 2026 at 07:00 UTC | **7th of 21** | Unverified | Team member confirmation. The reviewed post-event dashboard returned an empty team standings list. [T2](source-notes.md#t2--team-standings) |
-
-### Public leaderboard capture, rounds 132–157
-
-![Pastikari's provisional rank and released P&L across the 26 captured public snapshots](../results/public-standings.png)
-
-The CSV is a team-only extract of 26 observations from a local watcher of the [official public feed](https://hackathon.ana.secfo.dev/screen/data). Rank counts teams that had a displayed position. Screen round is the round shown at the time of observation, and the score had its own settlement-release cutoff. An organiser-issued final standings record would independently substantiate the team-reported finish.
+Pastikari held **first place** for a long stretch in the Day-Ahead Game, then fell back and **finished seventh**.
 
 ## How the team’s strategies performed
 

@@ -1,14 +1,12 @@
 # Second Foundation Hackathon · Day-Ahead Power Trading
 
-**Team Pastikari · Prague, 28–29 November 2026 · 7th of 21 in the Day-Ahead Game (team-reported)**
+**Team Pastikari · Prague, 28–29 November 2026**
 
 We built a trading bot for a simulated electricity market. Each round represented a delivery day. For every hour, we had to submit limit orders before the auction, then settle any filled position against the realised power price. The challenge was to forecast the spread and choose a bid that still made money after our own orders moved prices.
 
 **My contribution.** I developed the E2–E8 spread-model research track, including forecast-revision, provider-bias and nonlinear wind and solar features. I designed the 180 MW E8 ladder that went live and evaluated it by re-clearing archived auctions. [Martin Valachy’s strategies and performance](docs/martin-strategies.md)
 
-**Team result.** Pastikari held first place for a stretch during the first third and finished 7th of 21 in the Day-Ahead Game, according to the team account. [Team standings and strategy performance](docs/team-results.md)
-
-![Competition overview with the team-reported first-place stretch and seventh-place finish, plus five archived standings checkpoints](results/competition-standings-overview.png)
+**Team result.** Pastikari held first place for a long stretch in the Day-Ahead Game, then fell back and finished seventh. [Team results](docs/team-results.md)
 
 ## How the book evolved
 

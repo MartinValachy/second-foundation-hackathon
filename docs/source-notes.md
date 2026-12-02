@@ -1,6 +1,6 @@
 # Source notes
 
-The project has two kinds of evidence. The [public standings extract](../results/public-standings-observations.csv) preserves Pastikari’s rank and released P&L as captured from the event dashboard. The strategy claims are traceable to commits and reports in the team’s private research archive. The references below give archive holders stable revision and file locators. The public repository contains summaries and aggregate results from those reports.
+The strategy claims are traceable to commits and reports in the team’s private research archive. The references below give archive holders stable revision and file locators. The public repository contains summaries and aggregate results from those reports.
 
 ## T1 — Live strategy decisions
 
@@ -9,12 +9,9 @@ The project has two kinds of evidence. The [public standings extract](../results
 - `3e6b799`, `research/martin/m180_live_market/MVP.md` identifies the incumbent before and after changes to the shape/anchor book. Its late update records the short adaptive-book trial and the anomaly-book revert. `4054cb6` records that the anomaly book initially entered as a shadow.
 - [Registry audit](../results/strategy-registry.csv) lists every named factory extracted from the history of `bot/strategies.py` through `c8e08f1`. Live evidence is annotated separately from registered and shadow configurations.
 
-## T2 — Team standings
+## T2 — Team result
 
-- [Organiser’s event page](https://quant.hackathon.hiring.second-foundation.eu/) gives the event date and location. The [official standings dashboard](https://hackathon.ana.secfo.dev/) used the [public data feed](https://hackathon.ana.secfo.dev/screen/data). The original local watcher export has SHA-256 `ce6e197f2d8ea6e33887adc60b323567dd2a463126b1628ade30b8300bc0614a`. The public CSV preserves only the observation time, displayed round and Pastikari’s rank and P&L, with the ranked-field count.
-- `68cb20f`, `game/research/market_anomalies_c9/REPORT.md`, section on the leaderboard, transcribes sixth place and approximately €492k and €470k at the 11 April and 29 April 2025 simulated checkpoints. The public watcher’s round 132 and 157 observations have settlement cutoffs of 11 May and 5 June 2025 respectively.
-- `bf87cfa`, `research/jakub/tournament/RESULTS.md`, opening standings paragraph, records ninth place and €2.652m at simulated 14 May 2028. The tournament probabilities later in that report are model output.
-- On 2 December 2026, Martin Valachy reported that Pastikari **held first place for a stretch during the first third** and finished **7th of 21**. The first-place interval has no independently verified start or end in the reviewed archive. The finished dashboard response inspected that day showed round 1411 complete, results published and an empty standings list.
+The competition result comes from Martin Valachy’s team account. The event date and location come from the [organiser’s event page](https://quant.hackathon.hiring.second-foundation.eu/).
 
 ## T3 — Teammate strategy evaluations
 
