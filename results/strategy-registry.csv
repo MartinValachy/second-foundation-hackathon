@@ -1,0 +1,39 @@
+strategy,method,strongest_status_in_reviewed_record,first_registry_commit,last_registry_snapshot_in_audit,evidence,recorded_evaluation
+flat,No-order baseline,Registered,0c9baf9,c8e08f1,0c9baf9:bot/strategies.py,
+hour_spread,Hour-of-day spread baseline,Registered,0c9baf9,c8e08f1,0c9baf9:bot/strategies.py,
+hist_hour,Signed two-year historical spread average by UTC hour,Registered,da76912,62406b5,da76912:bot/strategies.py,
+morn_hour,Historical hour prior with D-1 morning spread,Registered,23c03e2,62406b5,23c03e2:bot/strategies.py,"EUR 330k vs EUR -338k for hour-only, locked Sep-Dec 2024 at 20 MW (23c03e2)"
+e2,Forecast revisions plus known D-1 morning conditions,Registered,6cfb63c,62406b5,6cfb63c:bot/strategies.py,"EUR 1.94m, 500 historical days at 20 MW (83d7eea)"
+kalman,Adaptive provider-error filter plus forecast revisions,Recorded live,b59ca82,62406b5,8e8735c:research/norbert/POLICY.md,"EUR 527k, locked Sep-Dec 2024 at 20 MW (b59ca82)"
+blend,E2 and Kalman spread forecast blend,Registered,b59ca82,62406b5,b59ca82:bot/strategies.py,"EUR 571k, locked Sep-Dec 2024 at 20 MW (b59ca82)"
+e4,Split forecast revisions and lagged load and wind errors,Registered,7e7875a,62406b5,7e7875a:bot/strategies.py,"EUR 2.75m, 500 historical days at 20 MW (44e6211)"
+blend_e4,E4 and Kalman spread forecast blend,Registered,7e7875a,62406b5,7e7875a:bot/strategies.py,"EUR 455k, 57-day competition replay (17ae211)"
+e5,Provider-specific forecast physics,Registered,17ae211,62406b5,17ae211:bot/strategies.py,"EUR 13.20m, 500 historical days at 180 MW, settlement impact 0.03 (E5 evaluator)"
+blend_e5,E5 and Kalman spread forecast blend,Registered,17ae211,62406b5,17ae211:bot/strategies.py,"EUR 483k, same 57-day replay as blend_e4 (17ae211)"
+e5_rev,E5 without persistence features,Shadow configuration,833cad7,62406b5,833cad7:bot/strategies.py,
+blend_e5_rev,Revision-only E5 and Kalman blend,Shadow configuration,833cad7,62406b5,833cad7:bot/strategies.py,
+level_filter,Limit trades to the sign of trailing spread level,Shadow configuration,82b4c37,62406b5,82b4c37:bot/strategies.py,
+e8,Nonlinear wind and solar forecast physics,Registered,2888f27,62406b5,2888f27:bot/strategies.py,"EUR +1.25m vs E5, 91-day competition replay at 180 MW (f5e76e0)"
+blend_e8,E8 and Kalman spread forecast blend,Recorded live,2888f27,62406b5,c5ad98b:60 MW bake-off,"EUR 2.0k/day, 75-day 60 MW replay (c5ad98b)"
+kalman_nosolar,Kalman with solar revision removed,Shadow configuration,a853e12,62406b5,a853e12:bot/strategies.py,"EUR +104k at 20 MW in competition replay, EUR -357k in historical replay (881e487)"
+kalman_nlbet,Confidence-gated net-load bias overlay,Shadow configuration,523cc8c,62406b5,523cc8c:bot/strategies.py,
+kalman_solarcarry,D-1 solar-error overlay on the Kalman signal,Shadow configuration,ceb80d7,62406b5,ceb80d7:bot/strategies.py,
+kalman_carrysolar,Solar carry within the Kalman implementation,Recorded live,aa2f1e8,62406b5,dbe47eb:research/norbert/POLICY.md,EUR +1.7k/day at 60 MW and +2.8k/day at 180 MW vs Kalman (dbe47eb)
+kalman_calib,Kalman with causal intercept recalibration,Shadow configuration,2bdd019,62406b5,2bdd019:bot/strategies.py,
+kalman_cs_calib,Solar-carry Kalman with intercept recalibration,Shadow configuration,174e36d,62406b5,174e36d:bot/strategies.py,
+kalman_ts,Kalman with thermal availability and solar carry,Registered,b862590,62406b5,b862590:bot/strategies.py,
+blend_ts_e8,Thermal/solar Kalman and E8 blend,Shadow configuration,b862590,62406b5,b862590:bot/strategies.py,EUR +1.6k/day at 60 MW and +3.0k/day at 180 MW vs blend_e8 (b862590)
+blend_cs_e8,Solar-carry Kalman and E8 blend,Shadow configuration,b862590,62406b5,b862590:bot/strategies.py,EUR +0.9k/day at 60 MW and +1.3k/day at 180 MW vs blend_e8 (b862590)
+blend_e5_e8,E5 and E8 without Kalman,Registered,c5ad98b,62406b5,c5ad98b:bot/strategies.py,"EUR 3.6k/day, 75-day 60 MW replay (c5ad98b)"
+e8ws,Wind and solar E8 without the seasonal wave,Registered,303a4ca,62406b5,303a4ca:bot/strategies.py,
+blend_e5_e8ws,E5 and season-free E8 blend,Registered,303a4ca,62406b5,303a4ca:bot/strategies.py,
+ladder_fade,Two-sided ladder with rolling auction-price centre,Recorded live,303a4ca,c8e08f1,"b4b123d,4e4d268:live width and bias","EUR 555k, 117-day 60 MW replay (303a4ca)"
+ladder_e8,Auction-price ladder with an E8 adjustment,Registered,303a4ca,c8e08f1,303a4ca:bot/strategies.py,
+cfv_ladder,Commodity fair-value ladder,Shadow configuration,041152e,c8e08f1,041152e:bot/strategies.py,
+mix_ladder,Mixed auction-price and commodity fair-value ladder,Recorded live,a6b3a62,c8e08f1,a6b3a62:live activation,"EUR -0.19k/day, 568-day 180 MW re-clear with settlement impact 0.045 (6b54b83)"
+m180_e8,"Wide ladder with auction-price ensemble, G12 and E8",Recorded live,757481e,c8e08f1,757481e:live activation,"EUR 7.76k/day, same 568-day re-clear (6b54b83)"
+m180_shaped,E8 ladder with a mean-zero intraday overlay,Recorded live,d0014cb,c8e08f1,3e6b799:research/martin/m180_live_market/MVP.md,"Precursor overlay: EUR +846/day, 491-day 60 MW re-clear (e8d5339)"
+m180_anchor,Shape-adjusted book with an auction-price forecast anchor,Recorded live,3133329,c8e08f1,3e6b799:research/martin/m180_live_market/MVP.md,"EUR +1,161/day, 186-day 180 MW re-clear (1e71c59)"
+m180_anom,Anchor book with same-hour forecast anomalies,Recorded live,4054cb6,c8e08f1,3e6b799:research/martin/m180_live_market/MVP.md (revert target),"EUR +669/day, 215-day study; approximately flat in a later 72-day check (b262ab6, 3e6b799)"
+sfe_game,Adaptive supply-function book with estimated impact and crowding,Recorded live,ea10de4,c8e08f1,3e6b799:research/martin/m180_live_market/MVP.md (short trial),Live trial trailed anomaly shadow by EUR 102.5k before revert (3e6b799)
+sfe_anom,Adaptive supply-function book with a forecast-anomaly leg,Registered,c8e08f1,c8e08f1,c8e08f1:bot/strategies.py,EUR 6.9k/day in the last-60-day rank study replay; rank probabilities modelled (bf87cfa)

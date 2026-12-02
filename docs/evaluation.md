@@ -20,7 +20,7 @@ A finite book implements this with steps on both sides of $c$. Widening $W$ redu
 
 ## Competition-curve replay
 
-For each archived hour, the replay removed the team's recorded orders from the observed curves, held the rest of the field fixed and inserted the candidate book. It then re-cleared the auction to obtain a new price and fill. Under the linear settlement model with impact $k$ per filled MW, a candidate net quantity $q$ receives
+For each archived hour, the replay stripped the team’s contribution from the observed curves, held the rest of the field fixed and inserted the candidate book. It removed individual orders where full books were archived and reconstructed the earlier cap/floor orders from net fills. It then re-cleared the auction to obtain a new price and fill. Under the linear settlement model with impact $k$ per filled MW, a candidate net quantity $q$ receives
 
 $$R_{\mathrm{candidate}} = R_{\mathrm{observed}} + k\,(q_{\mathrm{observed}} - q).$$
 

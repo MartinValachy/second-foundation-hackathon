@@ -2,20 +2,7 @@
 
 The team tested three linked decisions. Which gate-time features forecast the spread? What clearing prices should fill the book? How much volume survives auction and settlement impact? The same feature could help a capped directional policy and make a narrow ladder worse.
 
-## Martin’s model track
-
-| Model or family | What changed | Recorded result |
-| --- | --- | --- |
-| Hour prior and E2 | Started with a per-hour spread prior. E2 used regularised linear regression on forecast revisions and already-settled D−1 morning conditions. | E2 earned €1.94m in the 500-day historical 20 MW auction-impact replay, versus €0.42m for the hour-only baseline. |
-| E3 and large feature sets | Tested a broad ridge and LightGBM with additional raw features. | Both lagged the lean E2 specification on the same historical comparison. |
-| E4 | Split early and late forecast revisions, and added trailing load- and wind-error estimates. | €2.75m in the 500-day 20 MW replay. Paired gain versus E3 was €570k, in all five folds. |
-| E5 | Added features for provider-specific forecast curvature, scale, smoothing and timing. Corrected the sign on a wind-error feature. | €13.20m at 180 MW and settlement impact 0.03 over 500 historical days. Later competition data showed its morning-spread and wind-bias legs were vulnerable to crowding and regime shifts. |
-| E6 | Estimated each technology’s forecast error with rolling provider bias, then blended the physical model with E5. Tried pooled, provider-specific and time-of-day bias corrections. | The shipped shadow candidate gained €1.10m over E5 historically, but only €6.3k in its 69-day 60 MW competition replay. The separate 21-day configuration gained €1.64m historically after a sweep, while a nested selector gained about €0.98m with evidence from only three of five folds. |
-| E7 | Combined demeaned within-day provider gaps with a spline on wind and solar conditions. This paired a linear feature expansion with a compact nonlinear residual. | +€2.21m versus E5 at 180 MW on the 500-day protocol, all five folds positive. In a separate 83-day competition replay it gained €538k at 180 MW. The fitted implementation passed gate-time injection and numerical parity checks. |
-| E8 | Used wind capacity-factor curves, solar cloudiness relative to a clear-sky baseline, provider gaps and faster/slower load-bias estimates. Tested seasonal and season-free variants with fallbacks for missing inputs. | The historical seasonal version earned €15.24m at 180 MW and gained €1.25m versus E5 in a 91-day competition replay at 180 MW. The season-free version traded as part of `m180_e8`. |
-| Late 180 MW overlays | Replayed a crowd-and-own-bias overlay, a competitor fair-value proxy, neural estimators and an aggressive day-level order conversion. | Crowd/bias gained €1.08k/day on a 129-day forward slice, with a confidence interval spanning zero. A ridge trained to proxy a rival’s fair-value centre beat the neural versions on that target and had a noisy replay gain. The `day_bet` prototype raised daily variance and increased exposure to the stop-loss threshold. |
-
-Historical P&L above is simulated. At 180 MW, the standard historical comparison uses settlement impact 0.03. Replay windows and sizing can differ by row. The E4 difference uses the E4 study’s fold-matched E3 comparator.
+For Martin’s E2–E8 model track, ladder designs and late-event overlays, see [Martin Valachy’s strategies](martin-strategies.md). The [38-name bot registry](../results/strategy-registry.csv) covers selectable books. The [75-suite research index](../results/research-archive-index.csv) locates the archived experiments across the four team branches.
 
 ## Team research and execution
 
@@ -28,6 +15,23 @@ Historical P&L above is simulated. At 180 MW, the standard historical comparison
 | Probabilistic and regime variants | Low/base/high-spread experts, distribution and analog scenarios, an X-model auction-curve forecast, policy selection via follow-the-leader, Hedge and Thompson sampling, and factor hedges. | The tested X-model and regime expert configurations lost to their comparators on locked windows. The fixed anomaly book beat online policy selection in the tested 180 MW panel. Fixed-settlement scenario gains could reverse after settlement impact. |
 | Market impact and guardrails | Re-clearing archived books, estimating settlement sensitivity, stress-testing field crowding, probing width/size, monitoring late data, preserving filter state and using fallback books. | At 60 MW, replay favoured a higher assumed impact for sizing over directly fading the field. At 180 MW, the forward crowd correction improved average P&L modestly and reduced drawdown at tested widths. State and timeout checks protected order generation when inputs arrived late. |
 | Endgame variants | Adaptive supply-function ladder, anomaly-enhanced supply function, and directional `day_bet` by converting existing rungs to aggressive prices. | The runtime notes record a short trial of the adaptive book and a revert after it lagged the anomaly book. The directional prototype passed book and timing checks. The record supports a deployment recommendation for the prototype. |
+
+## Teammate research by branch
+
+- **Jakub** built the Kalman revisions, solar carry, thermal and confidence variants, commodity fair value, split daily-level/intraday-shape book and anomaly wrappers. His branch also evaluated normal-distribution and portfolio ladders, conditional volume, price quantiles, direct-payoff policies, centre averaging, extreme-spread reversion, scarcity pairs, settlement carry, factor hedges, rival flow, online model selection and tournament rank. The later research engines compared probabilistic, regime and auction-curve models under exact re-clear and alternate settlement assumptions. [Strategy evaluations](source-notes.md#t3--teammate-strategy-evaluations)
+- **Norbert** built the live execution bot and developed the G12 provider-gap model, early structural and low-parameter forecasts, impact sizing, fixed and adaptive ladders, and alternate blends. His experiments include the XGBoost and sign-CUSUM controls, a regularised MLP and the adaptive supply-function book. The deployment record documents shadow evaluation, promotion, state recovery and fallback behaviour. [Deployment and tests](source-notes.md#t1--live-strategy-decisions)
+- **Oliver** developed the forecast-shape anchor, structural merit-order forecast and strategy bake-off. His branch tests weekday and seasonal effects, directional Kalman sizing, a no-solar filter, confidence gating, width and level sizing, oracle ceilings, crowd position and settlement impact. His leakage audits and order guards checked feature timing, archive integrity and live lookahead. [Strategy evaluations](source-notes.md#t3--teammate-strategy-evaluations)
+
+## Named strategies outside the bot registry
+
+| Strategy | Archive result |
+| --- | --- |
+| `r0_hour_spread` and `r4_dow_spread` | The lab’s two-day-lag hour-spread baseline and Oliver’s expanding Sunday-only mean were evaluated on the same small validation split. Reported P&L was **−€355** and **+€675**, respectively. The latter had four of five positive paired folds (`82492c3`). |
+| `strat_a` | Norbert’s gate-only residual-load and thermal OLS averaged **€44.6k per month** on four locked 20 MW folds before the impact haircut, with three positive folds and a t-statistic of **1.13** (`b3d076b`). |
+| `strat_b` | Norbert’s compact combination of auction-price deviations and spread persistence earned **€95.6 per day per MW** on the same locked four-month period, versus **−€50** for the hour prior. Three folds were positive (`7491d8f`). |
+| `p4_structural` | Oliver’s two-stage merit-order predictor earned **€5.1k/day** at 20 MW in its walk-forward evaluation. The paired gain versus the team blend on the 2024 comparison was **€419k** (`31e176c`). |
+| `ProvGapG12` and `ProvGapLadder` | Norbert’s 12-feature provider-gap model and limit-ladder wrapper. The research commit reports **€8.97k/day** in the 60 MW replay and **€9.89k/day** on its 67-day unseen slice (`a6c35d4`). The G12 leg also entered the live E8 ladder. |
+| `FundBias`, `BlendFB`, `BlendOffset` and `regime_guard` | Causal provider-bias or intercept filters and a drawdown-triggered sizing wrapper. The archive records validation and shadow work for these controls (`f4d92b0`, `fa0ac91`, `523cc8c`). |
 
 ## Experiments that changed our decisions
 

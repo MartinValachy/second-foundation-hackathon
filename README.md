@@ -1,10 +1,12 @@
 # Second Foundation Hackathon · Day-Ahead Power Trading
 
-**Team Pastikari · 28–29 November 2026**
+**Team Pastikari · Prague, 28–29 November 2026 · 7th of 21 in the Day-Ahead Game (team-reported)**
 
 We built a trading bot for a simulated electricity market. Each round represented a delivery day. For every hour, we had to submit limit orders before the auction, then settle any filled position against the realised power price. The challenge was to forecast the spread and choose a bid that still made money after our own orders moved prices.
 
-**My contribution.** I developed the E2–E8 spread-model research track, including forecast-revision, provider-bias and nonlinear wind and solar features. I also designed the 180 MW E8 ladder that went live and built a counterfactual replay to assess ladder width, crowding and settlement impact. The Kalman strategy, commodity and provider-gap signals, later ladder overlays, and order execution were team contributions. See the [strategy timeline](docs/strategy-timeline.md) for attribution and deployment evidence.
+**My contribution.** I developed the E2–E8 spread-model research track, including forecast-revision, provider-bias and nonlinear wind and solar features. I designed the 180 MW E8 ladder that went live and evaluated it by re-clearing archived auctions. [Martin Valachy’s strategies and performance](docs/martin-strategies.md)
+
+**Team result.** Pastikari finished 7th of 21 in the Day-Ahead Game. The standings page includes the team confirmation, 26 archived public observations and the late-event team report. [Team standings and strategy performance](docs/team-results.md)
 
 ## How the book evolved
 
@@ -26,9 +28,10 @@ These figures are simulated counterfactuals. The underlying market was synthetic
 
 ## Explore the project
 
-- [Strategy timeline](docs/strategy-timeline.md) covers the traded books, live shadow runs and attribution.
-- [Research catalog](docs/research-catalog.md) covers the model families, execution experiments and rejected ideas. The [50-run research log](results/research-sweep.csv) gives the aggregate scores from a shared historical sweep.
+- [Strategy timeline](docs/strategy-timeline.md) covers the traded books and attribution. The [38-name bot registry](results/strategy-registry.csv) includes retired and shadow variants.
+- [Research catalog](docs/research-catalog.md) covers experiments across all four team branches. The [research index](results/research-archive-index.csv) gives source revisions and the [50-run research log](results/research-sweep.csv) gives aggregate historical scores.
 - [Evaluation notes](docs/evaluation.md) explain the data cutoffs, auction re-clear, settlement assumptions and forward tests.
+- [Source notes](docs/source-notes.md) tie deployment and performance claims to their records.
 - [Runnable example](examples/ladder_replay.py) shows how a two-sided ladder trades and how competing orders and self-impact change outcomes.
 
 ```bash
